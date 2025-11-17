@@ -1,0 +1,20 @@
+name: My First Workflow
+jobs:
+  MyFirstJob:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Hello World!"
+      - name: Checkout
+        uses: actions/checkout@v6-beta
+      - name: List files in repo
+        run: |
+          echo "The repo ${{ github.repository }} contains the following files:"
+          tree
+on:
+  push:
+    branches: 
+      - main 
+  workflow_dispatch:
+    
+    
+
